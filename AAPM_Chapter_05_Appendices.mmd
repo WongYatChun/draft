@@ -1,0 +1,975 @@
+\section*{Appendix A}
+
+Modeling Skill over Time:
+One Asset and One Forecast
+
+This appendix provides some additional analysis (beyond that in the main text) for the case of a single asset and a single forecast. Appendices B and C treat the case of multiple assets and multiple forecasts.
+
+In the main text, we state that:
+$$
+\begin{equation*}
+\rho(0, t)=\hat{\kappa} \cdot\left\{\frac{1-e^{-g \cdot t}}{\sqrt{g \cdot t}}\right\} \tag{A1}
+\end{equation*}
+$$
+is the solution to the functional equation:
+$$
+\begin{equation*}
+\rho(0, t)=\sqrt{\frac{\tau}{t}} \cdot \rho(0, \tau)+\sqrt{\frac{t-\tau}{t}} \cdot e^{-g \cdot \tau} \cdot \rho(0, t-\tau) . \tag{A2}
+\end{equation*}
+$$
+In this appendix, we analyze the uniqueness of this solution, as well as its behavior.
+
+\section*{Uniqueness}
+
+The solution (A1) of Equation (A2) is unique up to a scale factor as long as $g \neq 0$. Suppose we define $m(t)=\sqrt{t} \cdot \rho(0, t)$. Then Equation (A2) says:
+$$
+\begin{equation*}
+m(t)=m(\tau)+e^{-g \cdot \tau} \cdot m(t-\tau) . \tag{A3}
+\end{equation*}
+$$
+If $\hat{m}(t)$ solves this equation, then $a \cdot \hat{m}(t)$ will also be a solution for any constant $a$. To adjust for this, let's only consider solutions with $m(1)=\hat{\rho}>0$. Suppose there are two of these, $m(t)$ and $n(t)$. Consider their difference:
+$$
+\begin{equation*}
+d(t) \equiv m(t)-n(t) . \tag{A4}
+\end{equation*}
+$$
+Since $d(1)=m(1)-n(1)=0$, we have for any $0<\tau<1$,
+$$
+\begin{equation*}
+d(1)=d(\tau)+e^{-g \cdot \tau} \cdot d(1-\tau)=0 . \tag{A5}
+\end{equation*}
+$$
+
+Therefore,
+$$
+\begin{align*}
+& \text { (i.) } \quad d(\tau)=-e^{-g \cdot \tau} \cdot d(1-\tau) \text { and } \\
+& \text { (ii.) } \quad d(1-\tau)=-e^{-g \cdot(1-\tau)} \cdot d(\tau) \text {. } \tag{A6}
+\end{align*}
+$$
+However, if we substitute item (ii.) of (A6) into item (i.) we find that:
+$$
+\begin{equation*}
+d(\tau)=e^{-g} \cdot d(\tau) . \tag{A7}
+\end{equation*}
+$$
+Thus $d(\tau)=0$ for $0 \leq \tau \leq 1$.
+It is easy to show it must hold for all $t$. Suppose $d(\tau)=0,0 \leq \tau \leq T$. Consider any $t$ in the interval $t \in(T, 2 \cdot T]$, then:
+$$
+\begin{equation*}
+d(t)=d\left(\frac{t}{2}\right)+e^{-\frac{g \cdot t}{2}} \cdot d\left(\frac{t}{2}\right) . \tag{A8}
+\end{equation*}
+$$
+Since $d\left(\frac{t}{2}\right)=0$, we have $d(t)=0$.
+
+\section*{The Behavior of Equation (A1)}
+
+The generic form of the Equation (A1) is:
+$$
+\begin{equation*}
+f(x)=\frac{1-e^{-x}}{\sqrt{x}}, \text { for } x>0 . \tag{A9}
+\end{equation*}
+$$
+When $x$ is small, say, $x \leq 0.04$, we have $f(x) \approx \sqrt{x}$. The function increases until it hits a maximum value of 0.638173 when $x=1.256431$. It then declines asymptotically to zero. For large values of $x$, say, $x \geq 4$, $f(x) \approx 1 / \sqrt{x}$.
+
+\section*{CHAPTER 5 \\ Breadth, Skill, and Time}
+
+\section*{Appendix B \\ Modeling Skill over Time: Multiple Assets and Multiple Forecasts}
+
+In this appendix we construct an alpha forecasting model from the bottom up based on the flow of information. The relationship between skill and time developed in the main text and Appendix A is a key ingredient in this analysis. These results are used in Appendix C to show how skill and breadth contribute to the information ratio in a dynamic context. The main result of this appendix is Equation (B18) that describes our annualized forecast of return conditional on our "special" information.
+
+\section*{1. Introduction}
+
+The quick route through this appendix is to examine the structure and notation in section 2 below and then skip straight to Equation (B15). If you believe it is possible to have signals with those properties, then you can proceed from that point. The intervening material (sections 3 and 4) develop a dynamic information process from unobserved building blocks-à la Exhibit 6 in the main text of Chapter 5-that will lead to those signals.
+
+After the derivation of the main result, Equation (B18), four additional sections add some detail and color:
+\begin{itemize}
+\item[-] Section 5 shows how we can generalize the process by adding noise that is uncorrelated with any return.
+\item[-] Section 6 discusses the calculation of the cross-sectional realized information coefficient.
+\item[-] Section 7 emphasizes an important point: the decay rate we are using is determined by the predictive power of our information-the link between information and return-and not by the rate of change of the information itself.
+\item[-] Section 8 shows that a very small improvement in the forecast, Equation (B18), is possible if we use past returns to filter the signals.
+\end{itemize}
+
+We'll start with comments on assumptions, notation, and conventions that are common across all three appendices.
+
+The key assumptions are:
+\begin{itemize}
+\item[-] The covariance of asset returns is the same in all periods.
+\item[-] We consider a period of length $\Delta t$ between information refreshes; $\Delta t=$ 1/252, 1/52, or 1/12, respectively, for a day, a week, or a month.
+\item[-] The rate of decay in the strength of the information is the same for all signals and all components of return.
+\end{itemize}
+
+\section*{2. Structure}
+
+We index time by $t$, length of a period $\Delta t$. Therefore index $t$ refers to time $t \cdot \Delta t$ and period $t$ is the time interval $\{t \cdot \Delta t,(t+1) \cdot \Delta t\}$.
+
+\section*{Asset Risk and Return}
+
+We use a principal components representation.
+There are $N$ assets. The returns in period $t$ are:
+\begin{itemize}
+\item[(i.] ) $\quad \tilde{\mathbf{r}}(t)=\overline{\mathbf{r}} \cdot \Delta t+\mathbf{F} \cdot \boldsymbol{\Psi} \cdot \tilde{\boldsymbol{v}}(t), \quad \tilde{\boldsymbol{v}}(t) \in \mathbb{R}^{N}$
+\item[(ii.] ) $\boldsymbol{\Psi}$ is a positive diagonal matrix
+\item[(iii.] ) $\mathrm{F}^{\prime}=\mathrm{F}^{-1}, \mathrm{~F} \cdot \mathrm{~F}^{\prime}=\mathrm{I}$
+
+(B1)
+\item[(iv.] ) $\quad \mathbb{E}\langle\tilde{\boldsymbol{v}}(t)\rangle=0, \quad \mathbb{E}\left\langle\tilde{\boldsymbol{v}}(t) \cdot \boldsymbol{v}^{\prime}(t)\right\rangle=\mathbf{I} \cdot \Delta t$
+\item[(i.] ) $\mathbb{E}\left\langle\tilde{v}(t) \cdot v^{\prime}(t+k)\right\rangle=0$ if $k \neq 0$.
+\end{itemize}
+The annualized covariance matrix for asset return is:
+$$
+\begin{equation*}
+\mathrm{V} \equiv \frac{1}{\Delta t} \cdot \mathbb{E}\left\langle(\tilde{\mathrm{r}}-\overline{\mathbf{r}} \cdot \Delta t) \cdot(\tilde{\mathrm{r}}-\overline{\mathrm{r}} \cdot \Delta t)^{\prime}\right\rangle=\mathrm{F} \cdot \Psi \cdot \Psi \cdot \mathrm{~F}^{\prime} \tag{B2}
+\end{equation*}
+$$
+
+\section*{The Shelf Life of Information}
+
+As in the main text and Appendix A, we assume that information gradually loses its value over time. If we let $H L$ represent the interval of time for the information to decay to one-half its original value, then define rate of loss $g$ by $g \equiv \ln (2) / H L$. The fraction of information remaining after one period is $\gamma=e^{-g \cdot \Delta t}$, and the fraction ${ }^{13}$ remaining after $j$ periods is $\gamma^{j}$.
+
+\footnotetext{
+13. We could keep score another way: the fraction of information remaining at time $t$ is $e^{-g \cdot t}=(0.5)\left\{\frac{t}{H L}\right\}$.
+}
+
+\section*{3. Unobserved Building Blocks}
+
+The substructure of the information model consists of an $M$ dimension vector of building blocks denoted $\tilde{\mathbf{u}}(t, t+k) \in \mathbb{R}^{M}$. This is information available at time $t$ related to return at time $t+k$ for $k \geq 0$. (In the main text of Chapter 5, the cells of Exhibit 6 contain $\tilde{u}(t, t+k)$, for the case of one asset $(N=1)$ and one signal $(M=1)$.) These building blocks are standardized and rotated so that:
+\begin{itemize}
+\item[(i.] ) $\quad \tilde{\mathbf{u}}(t, t+k) \in \mathbb{R}^{M}, \quad t=0, \pm 1, \pm 2, \cdots ; k=0,1, \cdots$
+\item[(ii.] ) $\quad \mathbb{E}\langle\tilde{\mathbf{u}}(t, t+k)\rangle=0$,
+\item[(iii.] ) $\mathbb{E}\left\langle\tilde{\mathbf{u}}(t, t+k) \cdot \tilde{\mathbf{u}}^{\prime}(t, t+k)\right\rangle=\gamma^{2 \cdot k} \cdot \Delta t \cdot \mathbf{I}$
+\item[(iv.] ) $\mathbb{E}\left\langle\tilde{\mathbf{u}}(t, t+k) \cdot \tilde{\mathbf{u}}^{\prime}(t \pm i, t+k \pm j)\right\rangle=0$ unless $i=j=0$
+\end{itemize}
+
+These unobserved building blocks are correlated with the principal component returns:
+\begin{itemize}
+\item[(i.] ) $\mathbb{E}\left\langle\tilde{v}_{n}(t) \cdot \tilde{u}_{m}(t-j, t)\right\rangle=\{\sqrt{\Delta t}\} \cdot\left\{\hat{\kappa}_{n, m} \cdot \frac{1-e^{-g \cdot \Delta t}}{\sqrt{g \cdot \Delta t}}\right\} \cdot\left\{\gamma^{j} \cdot \sqrt{\Delta t}\right\}$
+\item[(ii.] ) $\mathbb{E}\left\langle\tilde{v}(t) \cdot \tilde{\mathbf{u}}^{\prime}(t-j, t+k)\right\rangle=0$ if $k \neq 0$ and $j \geq 0$.
+\end{itemize}
+
+(B4)
+
+The expression in the curly brackets in item (i.) of Equation (B4) is the correlation between this subsignal and the return component. We developed this formula in the main text. We define, again as in the main text:
+\begin{itemize}
+\item[(i.] ) $\kappa_{n, \ell} \equiv \hat{\kappa}_{n, m} \cdot\left\{\frac{1-e^{-g \cdot \Delta t}}{g \cdot \Delta t}\right\}$, and therefore
+\item[(ii.] ) $\quad \hat{\kappa}_{n, m} \cdot\left\{\frac{1-e^{-g \cdot \Delta t}}{\sqrt{g \cdot \Delta t}}\right\}=\kappa_{n, m} \cdot \sqrt{g} \cdot \sqrt{\Delta t}$.
+\end{itemize}
+Note that $\left|\kappa_{n, m}\right|<\left|\hat{\kappa}_{n, m}\right|$ and item (i.) in (B4) becomes:
+$$
+\begin{equation*}
+\mathbb{E}\left\langle\tilde{v}_{n}(t) \cdot \tilde{u}_{m}(t-j, t)\right\rangle=\{\sqrt{\Delta t}\} \cdot\left\{\kappa_{n, m} \cdot \sqrt{g} \cdot \sqrt{\Delta t}\right\} \cdot\left\{\gamma^{j} \cdot \sqrt{\Delta t}\right\} . \tag{B6}
+\end{equation*}
+$$
+
+As is pointed out in the main text, this treatment makes sense when the update interval is short relative to the half-life. For example, we get $0.95 \cdot\left|\hat{\kappa}_{n, m}\right|<\left|\kappa_{n, m}\right|<\left|\hat{\kappa}_{n, m}\right|$ if $\Delta t \leq 0.14 \cdot H L$.
+
+Let K be the $N$ by $M$ matrix with coefficients $\kappa_{n, m}$ defined in Equation (B5). Then the matrix version of Equation (B6) is:
+$$
+\begin{equation*}
+\mathbb{E}\left\langle\tilde{v}(t) \cdot \tilde{\mathbf{u}}^{\prime}(t-j, t)\right\rangle=\{\sqrt{\Delta t}\} \cdot\{\mathbf{K} \cdot \sqrt{g} \cdot \sqrt{\Delta t}\} \cdot\left\{\gamma^{j} \cdot \sqrt{\Delta t}\right\} . \tag{B7}
+\end{equation*}
+$$
+
+\section*{Observed New Information Arriving Each Period}
+
+In each period we receive new information in the $M$ element vector $\tilde{\mathbf{x}}(t)$. Since $\tilde{\mathbf{x}}(t)$ is new information, it is uncorrelated with past arrivals, $\tilde{\mathbf{x}}(t-j), j \geq 1$. Equation (B8) below defines $\tilde{\mathbf{x}}(t)$ in terms of the building blocks $\tilde{\mathbf{u}}(t, t+k)$ described above, and details several of its properties. (In the main text of Chapter 5, the row sums of Exhibit 6 contain $\tilde{x}$, for the case of one asset ( $N$ $=1)$ and one signal $(M=1)$.
+\begin{itemize}
+\item[(i.] ) $\quad \tilde{\mathbf{x}}(t) \equiv \frac{1-\gamma^{2}}{\sqrt{\Delta t}} \cdot \sum_{k \geq 0} \tilde{\mathbf{u}}(t, t+k)$
+\item[(ii.] ) $\mathbb{E}\langle\tilde{\mathbf{x}}(t)\rangle=0$
+\item[(iii.] ) $\mathbb{E}\left\langle\tilde{\mathbf{x}}(t) \cdot \tilde{\mathbf{x}}^{\prime}(t)\right\rangle=\frac{\left(1-\gamma^{2}\right)^{2}}{\Delta t} \cdot \frac{\mathbf{I} \cdot \Delta t}{1-\gamma^{2}}=\left(1-\gamma^{2}\right) \cdot \mathbf{I}$, and
+\item[(iv.] ) $\mathbb{E}\left\langle\tilde{\mathbf{x}}(t) \cdot \tilde{\mathbf{x}}^{\prime}(t+k)\right\rangle=0$ if $k \neq 0$.
+\end{itemize}
+(B8)
+The properties of $\tilde{\mathbf{x}}(t)$ are a consequence of Equation (B3).
+The link of these new bundles of information with future return stems from Equation (B8):
+$$
+\mathbb{C O V}\langle\tilde{v}(t), \tilde{\mathbf{x}}(t-j)\rangle=\mathbb{E}\left\langle\tilde{v}(t) \cdot \tilde{\mathbf{x}}^{\prime}(t-j)\right\rangle=\frac{1-\gamma^{2}}{\sqrt{\Delta t}} \cdot \mathbb{E}\left\langle\tilde{\mathbf{v}}(t) \cdot \tilde{\mathbf{u}}^{\prime}(t-j, t)\right\rangle .
+$$
+
+(B9)
+Therefore, from Equation (B7), for any $j \geq 0$ :
+$$
+\begin{align*}
+& \mathbb{C O V}\langle\tilde{\boldsymbol{v}}(t), \tilde{\mathbf{x}}(t-j)\rangle=\frac{1-\gamma^{2}}{\sqrt{\Delta t}} \cdot\{\sqrt{\Delta t}\} \cdot\{\mathbf{K} \cdot \sqrt{g} \cdot \sqrt{\Delta t}\} \cdot\left\{\gamma^{j} \cdot \sqrt{\Delta t}\right\} \text { or }  \tag{B10}\\
+& \mathbb{C O V}\langle\tilde{\boldsymbol{v}}(t), \tilde{\mathbf{x}}(t-j)\rangle=\sqrt{g} \cdot\left(1-\gamma^{2}\right) \cdot \gamma^{j} \cdot \mathbf{K} \cdot \Delta t
+\end{align*}
+$$
+From Equation (B8) we have:
+$$
+\begin{equation*}
+\mathbb{V A R}\langle\tilde{\mathbf{x}}(t-j)\rangle=\left(1-\gamma^{2}\right) \cdot \mathbf{I}, \quad \operatorname{VAR}^{-1}\langle\tilde{\mathbf{x}}(t-j)\rangle=\frac{1}{\left(1-\gamma^{2}\right)} \cdot \mathbf{I} . \tag{B11}
+\end{equation*}
+$$
+Therefore,
+$$
+\begin{equation*}
+\mathbb{C O V}\langle\tilde{\boldsymbol{v}}(t) \cdot \tilde{\mathbf{x}}(t-j)\rangle \cdot \mathbb{V} \mathbb{A R}^{-1}\langle\tilde{\mathbf{x}}(t-j)\rangle=\sqrt{g} \cdot \gamma^{j} \cdot \mathbf{K} \cdot \Delta t \tag{B12}
+\end{equation*}
+$$
+Equation (B12) gives us the contribution of the new information at time $t-j$ to predicted return in period $t$.
+
+\section*{4. Forecasts}
+
+Apply the forecasting equation ${ }^{14}$ using the all of the past (uncorrelated) $\tilde{\mathbf{x}}(t-j)$ to forecast $\tilde{v}(t)$ :
+$$
+\begin{equation*}
+\mathbb{E}\langle\tilde{v}(t) \mid \tilde{\mathbf{x}}(t-j), j \geq 0\rangle=\sum_{j \geq 0} \mathbb{C O V}\langle\tilde{v}(t), \tilde{\mathbf{x}}(t-j)\rangle \cdot \mathbb{V A R}^{-1}\langle\tilde{\mathbf{x}}(t-j)\rangle \cdot \tilde{\mathbf{x}}(t-j) \tag{B13}
+\end{equation*}
+$$
+In this case, using Equation (B12), we have:
+$$
+\begin{equation*}
+\mathbb{E}\langle\tilde{\boldsymbol{v}}(t) \mid \tilde{\mathbf{x}}(t-j), j \geq 0\rangle=\sqrt{g} \cdot \mathbf{K} \cdot\left\{\sum_{j \geq 0} \gamma^{j} \cdot \tilde{\mathbf{x}}(t-j)\right\} \cdot \Delta t . \tag{B14}
+\end{equation*}
+$$
+
+Equation (B14) suggests that we can summarize all of the past arrivals of information, $\tilde{\mathbf{x}}(t-j)$ for $j \geq 0$, as a vector of signals $\tilde{\mathbf{s}}(t)$ with the following properties:
+$$
+\begin{array}{ll}
+\text { (i.) } & \tilde{\mathbf{s}}(t) \equiv \sum_{j \geq 0} \gamma^{j} \cdot \tilde{\mathbf{x}}(t-j), \\
+\text { (ii.) } & \mathbb{E}\langle\tilde{\mathbf{x}}(t)\rangle=0, \mathbb{E}\left\langle\tilde{\mathbf{s}}(t-1) \cdot \tilde{\mathbf{x}}^{\prime}(t)\right\rangle=0,  \tag{B15}\\
+\text { (iii.) } & \mathbb{E}\langle\mathbf{s}(t)\rangle=0, \quad \mathbb{E}\left\langle\tilde{\mathbf{s}}(t) \cdot \tilde{\mathbf{s}}^{\prime}(t)\right\rangle=\mathbf{I}, \\
+\text { (iv) } & \mathbb{E}\langle\tilde{v}(t) \mid \tilde{\mathbf{s}}(t)\rangle=\sqrt{g} \cdot \mathbf{K} \cdot \tilde{\mathbf{s}}(t) \cdot \Delta t \text { and } \\
+\text { (v.) } & \tilde{\mathbf{s}}(t)=\gamma \cdot \tilde{\mathbf{s}}(t-1)+\tilde{\mathbf{x}}(t) .
+\end{array}
+$$
+Thus Equation (B14) becomes:
+$$
+\begin{equation*}
+\mathbb{E}\langle\tilde{\boldsymbol{v}}(t) \mid \tilde{\mathbf{x}}(t-j), j \geq 0\rangle=\mathbb{E}\langle\tilde{\boldsymbol{v}}(t) \mid \tilde{\mathbf{s}}(t)\rangle=\sqrt{g} \cdot \mathbf{K} \cdot \tilde{\mathbf{s}}(t) \cdot \Delta t . \tag{B16}
+\end{equation*}
+$$
+In terms of conditional expected return forecasts, we have:
+$$
+\begin{equation*}
+\mathbb{E}\langle\tilde{\mathbf{r}}(t) \mid \tilde{\mathbf{s}}(t)\rangle=\overline{\mathbf{r}} \cdot \Delta t+\sqrt{g} \cdot \mathbf{F} \cdot \Psi \cdot \mathbf{K} \cdot \tilde{\mathbf{s}}(t) \cdot \Delta t . \tag{B17}
+\end{equation*}
+$$
+The forecast we are looking for is the annualized exceptional component of Equation (B17):
+$$
+\begin{equation*}
+\mathbf{a}(\mathbf{s}) \equiv \frac{\mathbb{E}\langle\tilde{\mathbf{r}}(t) \mid \tilde{\mathbf{s}}(t)=\mathbf{s}\rangle}{\Delta t}-\overline{\mathbf{r}}=\sqrt{g} \cdot \mathbf{F} \cdot \mathbf{\Psi} \cdot \mathbf{K} \cdot \mathbf{s} . \tag{B18}
+\end{equation*}
+$$
+This is the main result of the appendix. The remaining four sections are embellishment and color.
+
+\section*{5. Add Noise}
+
+Suppose the observed information has a noise component. For example, let:
+$$
+\begin{equation*}
+\tilde{\mathbf{x}}^{*}(t)=a \cdot \tilde{\mathbf{x}}(t)+\sqrt{1-a^{2}} \cdot \tilde{\boldsymbol{\eta}}(t) \cdot \sqrt{\Delta t} \tag{B19}
+\end{equation*}
+$$
+
+\footnotetext{
+14. This is the best linear unbiased estimator (BLUE). We are taking liberties using the conditional expectation notation. This is correct in some cases, e.g., the normal distribution. We are using this notation in more general circumstance since it reinforces the motivation.
+}
+where $\tilde{\mathbf{x}}(t)$ is defined in Equation (B8), and the noise term, $\tilde{\eta}(t)$, has the following properties:
+\begin{itemize}
+\item[(i.] ) $\quad \mathbb{E}\langle\tilde{\eta}(t)\rangle=0$,
+\item[(ii.] ) $\quad \mathbb{E}\left\langle\tilde{\boldsymbol{\eta}}(t) \cdot \tilde{\boldsymbol{\eta}}^{\prime}(t)\right\rangle=\mathbf{I}$,
+\item[(iii.] ) $\mathbb{E}\left\langle\tilde{v}(t+j) \cdot \tilde{\eta}^{\prime}(t)\right\rangle=0$ for all $j$ and
+\item[(iv.] ) $\mathbb{E}\left\langle\tilde{\eta}(t+j) \cdot \tilde{\eta}^{\prime}(t)\right\rangle=0$ for all $j$.
+\end{itemize}
+(B20)
+In this case the skill level becomes:
+$$
+\mathbb{C O V}\left\langle\tilde{v}(t), \tilde{\mathbf{x}}^{*}(t-j)\right\rangle=a \cdot \sqrt{g} \cdot\left(1-\gamma^{2}\right) \cdot \gamma^{j} \cdot \mathbf{K} \cdot \Delta t
+$$
+
+(B21)
+
+Thus, skill levels in the matrix K are scaled back due to the presence of the noise. However, there is no change in form, we just replace $\mathbf{K}$ with $a \cdot \mathbf{K}$.
+
+\section*{6. Cross-Sectional Realized IC}
+
+With forecast $\mathbf{a}(\tilde{\mathbf{s}})$ given by Equation (B18) and unanticipated returns to the principal components driven by $\tilde{v}$, we can calculate the realized crosssectional information coefficient as follows.
+
+Let:
+$$
+\begin{equation*}
+\theta(\tilde{v}) \equiv F \cdot \Psi \cdot \tilde{v} \tag{B22}
+\end{equation*}
+$$
+be the component of return that we are trying to predict, and $\mathbf{a}(\tilde{\mathbf{s}})$ from Equation (B18) our forecast of $\boldsymbol{\theta}(\tilde{\boldsymbol{v}})$. Then the realized IC is defined as:
+$$
+\begin{equation*}
+\operatorname{IC}\{\mathbf{a}(\tilde{\mathbf{s}}), \theta(\tilde{v})\} \equiv \frac{\theta^{\prime}(\tilde{v}) \cdot \mathbf{V}^{-1} \cdot \mathbf{a}(\tilde{\mathbf{s}})}{\sqrt{\theta^{\prime}(\tilde{v}) \cdot \mathbf{V}^{-1} \cdot \theta(\tilde{v})} \cdot \sqrt{\mathbf{a}^{\prime}(\tilde{\mathbf{s}}) \cdot \mathbf{V}^{-1} \cdot \mathbf{a}(\tilde{\mathbf{s}})}} \tag{B23}
+\end{equation*}
+$$
+
+We can give a portfolio interpretation to both the forecasts and the returns. Define a prospectively ideal portfolio $\mathbf{q}(\tilde{\mathbf{s}})$ and a retrospectively ideal (aka hindsight) portfolio $\mathbf{h}(\tilde{v})$ by:
+$$
+\text { (i.) } \quad \mathrm{V} \cdot \mathrm{q}(\tilde{\mathrm{~s}})=\mathrm{a}(\tilde{\mathrm{~s}}) \Rightarrow \mathrm{q}(\tilde{\mathrm{~s}})=\mathrm{V}^{-1} \cdot \mathrm{a}(\tilde{\mathrm{~s}}) \text { and } \text {. } \mathrm{V} \cdot \mathrm{~h}(\tilde{\mathrm{v}})=\theta(\tilde{\mathrm{v}}) \Rightarrow \mathrm{h}(\tilde{\mathrm{v}})=\mathrm{V}^{-1} \cdot \theta(\tilde{\mathrm{v}}) \text {. }
+$$
+
+(B24)
+The correlation between the returns of portfolios $\mathbf{q}(\tilde{\mathbf{s}})$ and $\mathbf{h}(\tilde{v})$ is:
+$$
+\begin{equation*}
+\operatorname{IC}\{q(\tilde{s}), \tilde{h}(\tilde{v})\} \equiv \frac{\tilde{h}^{\prime}(\tilde{v}) \cdot V \cdot q(\tilde{s})}{\sqrt{\tilde{h}^{\prime}(\tilde{v}) \cdot V \cdot \tilde{h}(\tilde{v})} \cdot \sqrt{q^{\prime}(\tilde{s}) \cdot V \cdot q(\tilde{s})}} \tag{B25}
+\end{equation*}
+$$
+
+It is easy to show using Equation (B24) that Equations (B23) and (B25) are equivalent: $I C\{\mathbf{a}(\tilde{\mathbf{s}}), \theta(\tilde{v})\}=I C\{\mathbf{q}(\tilde{\mathbf{s}}), \tilde{\mathbf{h}}(\tilde{v})\}$. From Equation (B25), it is also apparent that the result is a correlation, since it is the predicted covariance between two portfolios divided by each portfolio's standard deviation. This result is general.
+
+We can go one step further and use the model outlined in sections 3 and 4 above to express the realized IC in terms of the signals, $\tilde{\mathbf{s}}$, and principal component returns, $\tilde{v}$. The three components of the calculation specialize as follows:
+\begin{itemize}
+\item[(i.] ) $\quad \mathbf{q}(\tilde{\mathbf{s}})=\sqrt{g} \cdot \mathbf{F} \cdot \boldsymbol{\Psi}^{-1} \cdot \mathbf{K} \cdot \tilde{\mathbf{s}}$ thus $\mathbf{q}^{\prime}(\tilde{\mathbf{s}}) \cdot \mathbf{V} \cdot \mathbf{q}(\tilde{\mathbf{s}})=g \cdot \tilde{\mathbf{s}}^{\prime} \cdot\left\{\mathbf{K}^{\prime} \cdot \mathbf{K}\right\} \cdot \tilde{\mathbf{s}}$,
+\item[(ii.] ) $\quad \tilde{\mathbf{h}}(\tilde{v})=\mathrm{F} \cdot \boldsymbol{\Psi}^{-1} \cdot \tilde{v}$ thus $\tilde{\mathbf{h}}^{\prime}(\tilde{\boldsymbol{v}}) \cdot \mathbf{V} \cdot \tilde{\mathbf{h}}(\tilde{v})=\tilde{v}^{\prime} \cdot \tilde{v}$ and
+(B26)
+\item[(iii.] ) $\tilde{\mathbf{h}}^{\prime}(\tilde{\boldsymbol{v}}) \cdot \mathbf{V} \cdot \mathbf{q}(\tilde{\mathbf{s}})=\sqrt{g} \cdot \tilde{v}^{\prime} \cdot \mathbf{K} \cdot \tilde{\mathbf{s}}$.
+\end{itemize}
+With the aid of Equation (B26), we can write the realized IC as:
+$$
+I C\{\tilde{\mathbf{s}} \tilde{v}\}=\frac{\tilde{v}^{\prime} \cdot \mathbf{K} \cdot \tilde{\mathbf{s}}}{\sqrt{\tilde{v}^{\prime} \cdot \tilde{v}} \cdot \sqrt{\tilde{\mathbf{s}}^{\prime} \cdot\left\{\mathbf{K}^{\prime} \cdot \mathbf{K}\right\} \cdot \tilde{\mathbf{s}}}}
+$$
+
+(B27)
+We will continue this analysis in Appendix C.
+
+\section*{7. Processed and Unprocessed Information}
+
+This section is a reminder that the rate $g$ is the rate that the predictive power of the information decays. It is not the rate that the raw information decays.
+
+For example, suppose we have vector $\tilde{\mathbf{z}}(t)$ that is a predictor of the principal component surprise $\tilde{v}(t)$. This predictor is analogous to the scores $\tilde{\mathbf{s}}(t)$ described in equation (B15). To make it relatively simple assume that:
+\begin{itemize}
+\item[(i.] ) $\quad \mathbb{E}\langle\tilde{\mathbf{z}}(t)\rangle=0$,
+\item[(ii.] ) $\quad \mathbb{E}\left\langle\tilde{\mathbf{z}}(t) \cdot \tilde{\mathbf{z}}^{\prime}(t)\right\rangle=\mathbf{I}$,
+\item[(iii.] ) $\quad \tilde{\mathbf{z}}(t)=\phi \cdot \tilde{\mathbf{z}}(t-1)+\tilde{\mathbf{y}}(t)$,
+\item[(iv.] ) $\mathbb{E}\left\langle\tilde{\mathbf{z}}(t-1) \cdot \tilde{\mathbf{y}}^{\prime}(t)\right\rangle=0$,
+\item[(v.] ) $\quad \mathbb{E}\left\langle\tilde{\mathbf{y}}(t) \cdot \tilde{\mathbf{y}}^{\prime}(t-j)\right\rangle=0$ for $j>0$ and
+\item[(vi.] ) $\mathbb{E}\left\langle\tilde{\mathbf{y}}(t) \cdot \tilde{\mathbf{y}}^{\prime}(t)\right\rangle=1-\phi^{2}$.
+\end{itemize}
+(B28)
+Note that Equation (B28) implies:
+$$
+\tilde{\mathbf{z}}(t)=\sum_{j \geq 0} \phi^{j} \cdot \tilde{\mathbf{y}}(t-j) .
+$$
+
+(B29)
+
+The parameter $\phi$ governs the relationship of past values of $\tilde{\mathbf{z}}(t-j)$ with current values $\tilde{\mathbf{z}}(t)$. The parameter, $\gamma$, used in earlier parts of this appendix, governs the relationship of current and past values of $\tilde{\mathbf{z}}(t)$ with the principal component returns $\tilde{v}(t)$. Using the conventions established previously, we have:
+$$
+\begin{equation*}
+\mathbb{E}\left\langle\tilde{v}(t) \cdot \tilde{\mathbf{z}}^{\prime}(t-j)\right\rangle=\gamma^{j} \cdot \sqrt{g} \cdot \mathbf{K} \cdot \Delta t . \tag{B30}
+\end{equation*}
+$$
+
+The best predictor of $\tilde{v}(t)$ given $\tilde{\mathbf{z}}(t)$ is :
+$$
+\begin{equation*}
+\mathbb{E}\langle\tilde{\mathbf{v}}(t) \mid \tilde{\mathbf{z}}(t)=\mathbf{z}\rangle=\mathbb{E}\left\langle\tilde{\mathbf{v}}(t) \cdot \tilde{\mathbf{z}}^{\prime}(t)\right\rangle \cdot \mathbb{V A R}^{-1}\langle\tilde{\mathbf{z}}(t)\rangle \cdot \mathbf{z}=\{\sqrt{g} \cdot \mathbf{K} \cdot \mathbf{z}\} \cdot \Delta t . \tag{B31}
+\end{equation*}
+$$
+The predictor in Equation (B31) ignores some valuable information contained in the past values, $\tilde{\mathbf{z}}(t-j)$, of the raw signals. To see this, use the uncorrelated past changes in the signals, $\tilde{\mathbf{y}}(t-j) j \geq 0$ as the potential sources of information. The best predictor of $\tilde{v}(t)$ given $\tilde{\mathbf{y}}(t-j) j \geq 0$, is:
+$$
+\begin{equation*}
+\mathbb{E}\langle\tilde{v}(t) \mid \tilde{\mathbf{y}}(t-j)=\mathbf{y}(t-j), j \geq 0\rangle=\sum_{j \geq 0} \mathbb{E}\left\langle\tilde{v}(t) \cdot \tilde{\mathbf{y}}^{\prime}(t-j)\right\rangle \cdot \forall \mathbb{A R}^{-1}\langle\tilde{\mathbf{y}}(t-j)\rangle \cdot \tilde{\mathbf{y}}(t-j) . \tag{B32}
+\end{equation*}
+$$
+
+With the aid of Equations (B28) and (B30) we have:
+$$
+\begin{align*}
+& \mathbb{E}\left\langle\tilde{v}(t) \cdot \tilde{\mathbf{y}}^{\prime}(t-j)\right\rangle=\mathbb{E}\left\langle\tilde{v}(t) \cdot[\tilde{\mathbf{z}}(t)-\phi \cdot \tilde{\mathbf{z}}(t-1)]^{\prime}\right\rangle=\gamma^{i} \cdot(1-\phi \cdot \gamma) \cdot \sqrt{g} \cdot \mathbf{K} \cdot \Delta t  \tag{B33}\\
+& \mathbb{V A R}^{-1}\langle\tilde{\mathbf{y}}(t-j)\rangle=\frac{1}{1-\phi^{2}} \cdot \mathbf{I}
+\end{align*}
+$$
+Therefore Equation (B32) becomes:
+$$
+\begin{equation*}
+\mathbb{E}\langle\tilde{\mathbf{v}}(t) \mid \tilde{\mathbf{y}}(t-j) j \geq 0\rangle=\frac{1-\phi \cdot \gamma}{1-\phi^{2}} \cdot \sqrt{g} \cdot \mathbf{K} \cdot\left\{\sum_{j \geq 0} \gamma^{j} \cdot \tilde{\mathbf{y}}(t-j)\right\} \cdot \Delta t \tag{B34}
+\end{equation*}
+$$
+
+Now define a refined signal $\tilde{\mathbf{s}}(t)$ as:
+$$
+\begin{align*}
+& \tilde{\mathbf{s}}(t) \equiv \sqrt{\frac{1-\gamma^{2}}{1-\phi^{2}}} \cdot \sum_{j \geq 0} \gamma^{j} \cdot \tilde{\mathbf{y}}(t-j) \quad \text { with }  \tag{B35}\\
+& \mathbb{E}\langle\tilde{\mathbf{s}}(t)\rangle=0, \quad \mathbb{E}\left\langle\tilde{\mathbf{s}}(t) \cdot \tilde{\mathbf{s}}^{\prime}(t)\right\rangle=\mathbf{I} .
+\end{align*}
+$$
+In addition, define:
+$$
+\begin{equation*}
+\ell(\phi, \gamma) \equiv \frac{1-\phi \cdot \gamma}{\sqrt{1-\phi^{2}} \cdot \sqrt{1-\gamma^{2}}} . \tag{B36}
+\end{equation*}
+$$
+Then we can express the best predictor, Equation (B32), as:
+$$
+\begin{equation*}
+\mathbb{E}\langle\tilde{\mathbf{v}}(t) \mid \tilde{\mathbf{s}}(t)=\mathbf{s}\rangle=\ell(\phi, \gamma) \cdot \sqrt{g} \cdot \mathbf{K} \cdot \mathbf{s} \cdot \Delta t \tag{B37}
+\end{equation*}
+$$
+It is easy to show that $\ell(\phi, \gamma)>1$ if $\phi \neq \gamma$ and $\ell(\phi, \gamma)=1$ when $\phi=\gamma$.
+The expression $\ell(\phi, \gamma)$ captures the improvement in the information ratio that one obtains by using the refined signal $\tilde{\mathbf{s}}(t)$ rather than the raw signal $\tilde{\mathbf{z}}(t)$.
+
+After a bit of reshuffling one can show that the signal (B35) is proportional to
+$$
+\begin{equation*}
+\tilde{\mathbf{z}}(t)+\{\gamma-\phi\} \cdot \sum_{j \geq 1} \gamma^{j-1} \cdot \tilde{\mathbf{z}}(t-j) . \tag{B38}
+\end{equation*}
+$$
+Thus if $\gamma<\phi$, where the unrefined signal's predictive power dissipates faster than the changes in the unrefined signal, we subtract off earlier values of the unrefined signal in order to compensate.
+
+\section*{8. Use Past Returns as Forecasters}
+
+In our information structure, past returns on the principal components are uncorrelated with future returns, so they are not of any direct value in forecasting. However, past returns are correlated with past predictors, so it is possible to make a slight improvement in the forecast by adding past returns into the mix. This section will show by example that this is a very small improvement. We will demonstrate the concept and its scope with an example using a single asset.
+
+Let $\tilde{\theta}(j)$ represent the surprise component of return with mean zero and with risk $\omega \cdot \sqrt{\Delta t}$. Let $\tilde{\chi}(j)=\tilde{\theta}(-j) / \omega \cdot \sqrt{\Delta t}$. Using the methods in this appendix, we build up a predictor $s$ and can show that for $j \geq 0$ :
+$$
+\begin{align*}
+& \mathbb{E}\langle\tilde{\chi}(j) \cdot \tilde{s}(0)\rangle=\gamma^{j} \cdot \rho, \text { where }  \tag{B39}\\
+& \rho \equiv \sqrt{g} \cdot \kappa \cdot \sqrt{\Delta t} .
+\end{align*}
+$$
+
+We want to calculate the expected value of $\tilde{\theta}(0)$ conditional on the predictor $\tilde{s}$ from Equation (B17) and $\tilde{\chi}(j), j \geq 1$. The covariance matrix of these predictors is:
+$$
+\left\{\begin{array}{cccccc}
+1 & \gamma \cdot \rho & \gamma^{2} \cdot \rho & \cdots & \gamma^{j} \cdot \rho & \cdots  \tag{B40}\\
+\gamma \cdot \rho & 1 & 0 & \cdots & 0 & \cdots \\
+\gamma^{2} \cdot \rho & 0 & 1 & \cdots & 0 & \cdots \\
+\vdots & \vdots & \vdots & \ddots & & \cdots \\
+\gamma^{j} \cdot \rho & 0 & 0 & & 1 & \cdots \\
+\vdots & \vdots & \vdots & \vdots & \cdots & \ddots
+\end{array}\right\}
+$$
+If we let $a_{i}, j \geq 0$ be the first row (and first column) of the inverse of the infinite matrix in Equation (B40), then we have:
+$$
+\begin{align*}
+& a_{0}=\frac{1}{1-\rho^{2} \cdot \sum_{j \geq 1} \gamma^{2 \cdot j}}=\frac{1}{1-\rho^{2} \cdot \frac{\gamma^{2}}{1-\gamma^{2}}} .  \tag{B41}\\
+& a_{j}=-a_{0} \cdot \rho \cdot \gamma^{j}
+\end{align*}
+$$
+The conditional forecast is therefore:
+$$
+\begin{equation*}
+\mathbb{E}\langle\tilde{\theta}(0) \mid s(0), \chi(j) j \geq 1\rangle=\omega \cdot \sqrt{\Delta t} \cdot \rho \cdot a_{0} \cdot\left\{s(0)-\rho \cdot \sum_{j \geq 1} \gamma^{j} \cdot \chi(j)\right\} . \tag{B42}
+\end{equation*}
+$$
+The variance of the term in the curly brackets is $1 / a_{0}$, so we can rewrite Equation (B42) as:
+$$
+\begin{align*}
+& \mathbb{E}\langle\tilde{\theta}(0) \mid s(0), \chi(j) j \geq 1\rangle=\{\omega \cdot \sqrt{\Delta t}\} \cdot\left\{\rho \cdot \sqrt{a_{0}}\right\} \cdot s^{*} \text {, where } \\
+& s^{*} \equiv \sqrt{a_{0}} \cdot\left\{s(0)-\rho \cdot \sum_{j \geq 1} \gamma^{j} \cdot \chi(j)\right\} . \tag{B43}
+\end{align*}
+$$
+
+The new and improved score, $s^{*}$, has expected value zero and standard deviation equal to one. The net effect of this exercise is to increase the skill (per interval of length $\Delta t$ ) from $\rho=\sqrt{g} \cdot \kappa \cdot \sqrt{\Delta t}$ to $\sqrt{g} \cdot\left\{\sqrt{a_{0}} \cdot \kappa\right\} \cdot \sqrt{\Delta t}$.
+
+Exhibit B1 shows the improvement in skill, $\sqrt{a_{0}}$, for half-lives in the columns and increasing skill levels $(\kappa)$. It is based on weekly updates, $\Delta t=1 / 52$. The improvements are miniscule.
+
+\begin{table}
+\captionsetup{labelformat=empty}
+\caption{EXHIBIT B1 Improvement in Skill by Using Realized Return to Filter the Signal}
+\begin{tabular}[t]{|l|l|l|l|}
+\hline kappalHL & 0.125 & 0.25 & 0.50 \\
+\hline 0.05 & 1.0006 & 1.0006 & 1.0006 \\
+\hline 0.10 & 1.0023 & 1.0024 & 1.0024 \\
+\hline 0.15 & 1.0051 & 1.0054 & 1.0055 \\
+\hline
+\end{tabular}
+\end{table}
+
+\section*{CHAPTER 5 \\ Breadth, Skill, and Time}
+
+\section*{Appendix C \\ Calculating the Ex Ante Information Ratio}
+
+This appendix uses the results of Appendix A, relating skill and time, and Appendix B, specifying a model of information flow and the resulting forecast of unanticipated returns, in order to calculate the ex ante information ratio. Warning: it is very technical.
+
+The key assumption is that the rate of decay in the strength of the information is the same for all signals and all components of return. We assume that information is available continuously and we update each $\Delta t$.
+
+The forecasts developed in Appendix B mix market timing and residual return. In contrast to the main article we will observe this distinction and use the term generalized information ratio, GIR, for the expected risk return ratio we can obtain with all the information, and reserve the term information ratio, $I R$, for the residual component.
+
+\section*{1. Introduction}
+
+This appendix contains 11 sections. You can get the essentials quickly by reading sections 2, 3, and 6. The other sections supply examples and explanations of the results. The rundown by sections is:
+\begin{itemize}
+\item[-] Section 2 is a review of notation and essential results from Appendices A and B.
+\item[-] Section 3 defines the calculation of the generalized information ratio, GIR, and shows how that calculation specializes for the model considered here.
+\item[-] Section 4 is an example when each source forecasts the return on one principal component of return and all forecasts have the same effective skill.
+\item[-] Section 5 is a second example of one source that is equally skillful in the prediction of all principal components.
+\item[-] Section 6 considers the general case.
+\end{itemize}
+\begin{itemize}
+\item[-] Section 7 shows how the results in the general case can be interpreted as defining effective skill levels, $\kappa_{n}$, for the $n$th principal components of return.
+\item[-] Section 8 shows how to split the generalized information ratio into a market and residual component.
+\item[-] Section 9 shows how we can link each of the $M$ sources to a source portfolio.
+\item[-] Section 10 continues from section 9 and shows how the general result can be interpreted in terms of an effective skill, $c_{m}$, at predicting return on the $m$ th source portfolio.
+\item[-] Section 11 shows that the realized information coefficient, a concept introduced in Appendix B, should be approximately in line with the effective skill levels defined in this appendix.
+\end{itemize}
+
+\section*{2. Building Blocks}
+
+Time is indexed by $t$, length of a period $\Delta t$. Therefore index $t$ refers to time $t \cdot \Delta t$ and period $t$ is the time interval $\{t \cdot \Delta t,(t+1) \cdot \Delta t\}$.
+
+There are $N$ assets. We use principal components to separate their returns. The returns in period $t$ are:
+\begin{itemize}
+\item[(i.] ) $\quad \tilde{\mathbf{r}}(t)=\overline{\mathbf{r}} \cdot \Delta t+\mathbf{F} \cdot \Psi \cdot \tilde{\boldsymbol{v}}(t), \quad \tilde{\boldsymbol{v}}(t) \in \mathbb{R}^{N}$
+\item[(ii.] ) $\Psi$ is a positive diagonal matrix
+\item[(iii.] ) $\mathrm{F}^{\prime}=\mathrm{F}^{-1}, \mathrm{~F} \cdot \mathrm{~F}^{\prime}=\mathrm{I}$
+\item[(iv.] ) $\quad \mathbb{E}\langle\tilde{\boldsymbol{v}}(t)\rangle=0, \quad \mathbb{E}\left\langle\tilde{\boldsymbol{v}}(t) \cdot \boldsymbol{v}^{\prime}(t)\right\rangle=\Delta t$
+\end{itemize}
+(C1)
+The annualized covariance matrix for asset return is:
+$$
+\begin{align*}
+& \mathrm{V} \equiv \frac{1}{\Delta t} \cdot \mathbb{E}\left\langle(\tilde{\mathbf{r}}-\overline{\mathbf{r}} \cdot \Delta t) \cdot(\tilde{\mathbf{r}}-\overline{\mathbf{r}} \cdot \Delta t)^{\prime}\right\rangle=\mathrm{F} \cdot \Psi \cdot \Psi \cdot \mathrm{~F}^{\prime} \text { and }  \tag{C2}\\
+& \mathrm{V}^{-1}=\mathrm{F} \cdot \Psi^{-1} \cdot \Psi^{-1} \cdot \mathrm{~F}^{\prime}
+\end{align*}
+$$
+
+\section*{The Scores}
+
+We base the scores on $M \leq N$ uncorrelated sources of information described in some detail in Appendix B. They are built up from independent and identically distributed bundles of new information, $\tilde{\mathbf{x}}(t)$, that arrive each period. The link between the principal component returns and the information sources is an $N$ by $M$ effective skill matrix K. The resulting score is $\tilde{\mathbf{s}}(t)$ with the following properties:
+$$
+\begin{array}{ll}
+\text { (i.) } & \tilde{\mathbf{s}}(t) \equiv \sum_{j \geq 0} \gamma^{j} \cdot \tilde{\mathbf{x}}(t-j), \\
+\text { (ii.) } & \mathbb{E}\langle\tilde{\mathbf{s}}(t)\rangle=0, \quad \mathbb{E}\left\langle\tilde{\mathbf{s}}(t) \cdot \tilde{\mathbf{s}}^{\prime}(t)\right\rangle=\mathbf{I},  \tag{C3}\\
+\text { (iii.) } & \mathbb{E}\left\langle\tilde{\mathbf{v}}(t) \cdot \tilde{\mathbf{s}}^{\prime}(t)\right\rangle=\sqrt{g} \cdot \mathbf{K} \cdot \Delta t \text { and } \\
+\text { (iv.) } & \tilde{\mathbf{s}}(t)=\gamma^{j} \cdot \mathbf{s}(t-1)+\tilde{\mathbf{x}}(t)
+\end{array}
+$$
+
+The expected return forecasts conditional on $\tilde{\mathbf{s}}(t)$ is:
+$$
+\begin{equation*}
+\mathbb{E}\langle\mathbf{r}(t) \mid \tilde{\mathbf{s}}(t)\rangle=\overline{\mathbf{r}} \cdot \Delta t+\sqrt{g} \cdot \mathbf{F} \cdot \Psi \cdot \mathbf{K} \cdot \tilde{\mathbf{s}}(t) \cdot \Delta t . \tag{C4}
+\end{equation*}
+$$
+If we concentrate on the changes and annualize, we obtain:
+$$
+\begin{equation*}
+\tilde{\mathbf{a}}(\tilde{\mathbf{s}}) \equiv \frac{\mathbb{E}\langle\tilde{\mathbf{r}} \mid \tilde{\mathbf{s}}\rangle}{\Delta t}-\overline{\mathbf{r}}=\sqrt{g} \cdot \mathbf{F} \cdot \Psi \cdot \mathrm{~K} \cdot \tilde{\mathbf{s}} . \tag{C5}
+\end{equation*}
+$$
+
+\section*{3. The Generalized Information Ratio}
+
+The forecast, Equation (C5), may contain market timing as well as residual return information. For that reason, we employ a more nuanced terminology in this appendix than in the article. We'll use the term generalized information ratio to include a market-timing component and reserve the term information ratio for the residual. Section 8 below shows how to separate the two. In this section we will derive a formula for the generalized information ratio.
+
+Suppose we have a covariance matrix V as per Equation (C2) and forecasts a(s) as per Equation (C5) and we wish to elect a portfolio p to maximize a measure of risk adjusted value added:
+$$
+\begin{equation*}
+\mathbf{a}^{\prime}(\tilde{\mathbf{s}}) \cdot \mathbf{p}-\frac{\lambda}{2} \cdot \mathbf{p}^{\prime} \cdot \mathbf{V} \cdot \mathbf{p}, \tag{C6}
+\end{equation*}
+$$
+where $\lambda$ is a penalty for active risk.
+The optimal solution for Equation (C6) is:
+$$
+\begin{equation*}
+p(\tilde{\mathbf{s}})=\frac{1}{\lambda} \cdot \mathbf{V}^{-1} \cdot \mathbf{a}(\tilde{\mathbf{s}}) . \tag{C7}
+\end{equation*}
+$$
+The expected return and variance of this solution are:
+$$
+\begin{align*}
+& \text { (i.) } \quad \mathbf{a}^{\prime}(\tilde{\mathbf{s}}) \cdot \mathbf{p}(\tilde{\mathbf{s}})=\frac{1}{\lambda} \cdot \mathbf{a}^{\prime}(\tilde{\mathbf{s}}) \mathbf{V}^{-1} \cdot \mathbf{a}(\tilde{\mathbf{s}}),  \tag{C8}\\
+& \text { (ii.) } \quad \mathbf{p}^{\prime}(\tilde{\mathbf{s}}) \cdot \mathbf{V} \cdot \mathbf{p}(\tilde{\mathbf{s}})=\frac{1}{\lambda^{2}} \cdot \mathbf{a}^{\prime}(\tilde{\mathbf{s}}) \mathbf{V}^{-1} \cdot \mathbf{a}(\tilde{\mathbf{s}}) .
+\end{align*}
+$$
+We define the generalized information ratio as:
+$$
+\begin{equation*}
+G I R \equiv \frac{\mathbb{E}\left\langle\mathbf{a}^{\prime}(\tilde{\mathbf{s}}) \cdot \mathbf{p}(\tilde{\mathbf{s}})\right\rangle}{\sqrt{\mathbb{E}\left\langle\mathbf{p}^{\prime}(\tilde{\mathbf{s}}) \cdot \mathbf{V} \cdot \mathbf{p}(\tilde{\mathbf{s}})\right\rangle}}=\sqrt{\mathbb{E}\left\langle\mathbf{a}^{\prime}(\tilde{\mathbf{s}}) \cdot \mathbf{V}^{-1} \cdot \mathbf{a}(\tilde{\mathbf{s}})\right\rangle} . \tag{C9}
+\end{equation*}
+$$
+
+As a bit of motivation, notice in passing that for any $\tilde{\mathbf{s}}$ and any nonzero portfolio $\mathbf{p} \neq 0$ we have:
+$$
+\begin{equation*}
+\frac{\mathbf{a}^{\prime}(\tilde{\mathbf{s}}) \cdot \mathbf{p}}{\sqrt{\mathbf{p}^{\prime} \cdot \mathbf{V} \cdot \mathbf{p}}} \leq \sqrt{\mathbf{a}^{\prime}(\tilde{\mathbf{s}}) \cdot \mathbf{V}^{-1} \cdot \mathbf{a}(\tilde{\mathbf{s}})} . \tag{C10}
+\end{equation*}
+$$
+
+Using the forecast in Equation (C5) and the covariance matrix in Equation (C2), Equation (C9) leads to:
+$$
+\begin{equation*}
+G I R=\sqrt{g} \cdot \sqrt{\mathbb{E}\left\langle\tilde{\mathbf{s}}^{\prime} \cdot \mathbf{K}^{\prime} \cdot \mathbf{K} \cdot \tilde{\mathbf{s}}\right\rangle} . \tag{C11}
+\end{equation*}
+$$
+In sections 4, 5, and 6 we will examine Equation (C11) in greater detail.
+
+\section*{4. Special Case \#1}
+
+Assume the matrix K in Equations (C3) through (C5) is proportional to an identity matrix:
+$$
+\begin{equation*}
+\mathbf{K}=\kappa \cdot \mathbf{I} \tag{C12}
+\end{equation*}
+$$
+This means that there are $M=N$ sources. The calculation (C11) is then simple:
+$$
+\begin{equation*}
+\mathbb{E}\left\langle\tilde{\mathbf{s}}^{\prime} \cdot \mathrm{K}^{\prime} \cdot \mathrm{K} \cdot \tilde{\mathbf{s}}\right\rangle=\kappa^{2} \cdot \mathbb{E}\left\langle\tilde{\mathbf{s}}^{\prime} \cdot \tilde{\mathbf{s}}\right\rangle=\kappa^{2} \cdot N . \tag{C13}
+\end{equation*}
+$$
+Therefore:
+$$
+\begin{equation*}
+G I R=\kappa \cdot \sqrt{g \cdot N} \tag{C14}
+\end{equation*}
+$$
+
+\section*{5. Special Case \#2}
+
+Suppose that there is only one source, $M=1$, and that the source is equally skillful at predicting every principal component return. In that case:
+$$
+\begin{equation*}
+\mathrm{K}=\kappa \cdot \mathrm{e}, \tag{C15}
+\end{equation*}
+$$
+where $\mathbf{e}$ is an $N$ element column vector of ones. In this case the score is a scalar, $\tilde{s}$ :
+$$
+\begin{equation*}
+\mathbb{E}\left\langle\tilde{\mathbf{s}}^{\prime} \cdot \mathbf{K}^{\prime} \cdot \mathbf{K} \cdot \tilde{\mathbf{s}}\right\rangle=\kappa^{2} \cdot \mathbb{E}\left\langle\tilde{s} \cdot \mathbf{e}^{\prime} \cdot \mathbf{e} \cdot \tilde{s}\right\rangle=\kappa^{2} \cdot N . \tag{C16}
+\end{equation*}
+$$
+Therefore, as in section 4:
+$$
+\begin{equation*}
+G I R=\kappa \cdot \sqrt{g \cdot N} \tag{C17}
+\end{equation*}
+$$
+
+\section*{6. The General Case}
+
+In the analysis in sections 4 and 5, we assumed either $\mathbf{K}=\boldsymbol{\kappa} \cdot \mathbf{I}$ or $\mathbf{K}=\boldsymbol{\kappa} \cdot \mathbf{e}$. In this section, we consider the general case where K is an $N$ by $M$ matrix of effective skill levels linking principal component return drivers and the
+$M$ uncorrelated scores. In section 7, we'll present a portfolio-based interpretation of the results.
+
+We are trying (see Equation (C11)) to calculate:
+$$
+\begin{equation*}
+\mathbb{E}\left\langle\tilde{\mathbf{s}}^{\prime} \cdot\left\{\mathrm{K}^{\prime} \cdot \mathrm{K}\right\} \cdot \tilde{\mathbf{s}}\right\rangle . \tag{C18}
+\end{equation*}
+$$
+Now we'll show that:
+$$
+\begin{equation*}
+\mathbb{E}\left\langle\tilde{\mathbf{s}}^{\prime} \cdot\left\{\mathbf{K}^{\prime} \cdot \mathbf{K}\right\} \cdot \tilde{\mathbf{s}}\right\rangle=\operatorname{trace}\left\langle\mathbf{K}^{\prime} \cdot \mathbf{K}\right\rangle . \tag{C19}
+\end{equation*}
+$$
+The derivation of Equation (C19) starts with Equation (C9) and then proceeds through a sequence of small steps.
+(i.) $\quad \mathbb{E}\left\langle\tilde{\mathbf{s}}^{\prime} \cdot\left\{\mathbf{K}^{\prime} \cdot \mathbf{K}\right\} \cdot \tilde{\mathbf{s}}\right\rangle=\mathbb{E}\left\langle\operatorname{trace}\left\langle\tilde{\mathbf{s}}^{\prime} \cdot \mathbf{K}^{\prime} \cdot \mathbf{K} \cdot \tilde{\mathbf{s}}\right\rangle\right\rangle$,
+(ii.) $\mathbb{E}\left\langle\operatorname{trace}\left\langle\tilde{\mathbf{s}}^{\prime} \cdot \mathbf{K}^{\prime} \cdot \mathbf{K} \cdot \tilde{\mathbf{s}}\right\rangle\right\rangle=\mathbb{E}\left\langle\operatorname{trace}\left\langle\mathbf{K}^{\prime} \cdot \mathbf{K} \cdot \tilde{\mathbf{s}} \cdot \tilde{\mathbf{s}}^{\prime}\right\rangle\right\rangle$,
+(iii.) $\mathbb{E}\left\langle\operatorname{trace}\left\langle\mathrm{K}^{\prime} \cdot \mathrm{K} \cdot \tilde{\mathbf{s}} \cdot \tilde{\mathbf{s}}^{\prime}\right\rangle\right\rangle=\operatorname{trace}\left\langle\mathrm{K}^{\prime} \cdot \mathrm{K} \cdot \mathbb{E}\left\langle\tilde{\mathbf{s}} \cdot \tilde{\mathbf{s}}^{\prime}\right\rangle\right\rangle$,
+(iv.) $\operatorname{trace}\left\langle\mathbf{K}^{\prime} \cdot \mathbf{K} \cdot \mathbb{E}\left\langle\tilde{\mathbf{s}} \cdot \tilde{\mathbf{s}}^{\prime}\right\rangle\right\rangle=\operatorname{trace}\left\langle\mathbf{K}^{\prime} \cdot \mathbf{K}\right\rangle$.
+(C20)
+Thus from Equation (C11):
+$$
+G I R=\sqrt{g} \cdot \sqrt{\operatorname{trace}\left\langle\mathbf{K}^{\prime} \cdot \mathbf{K}\right\rangle} .
+$$
+
+(C21)
+
+Now we'll attempt to make some investment sense of $\operatorname{trace}\left\langle\mathrm{K}^{\prime} \cdot \mathrm{K}\right\rangle$. There are two ways we can proceed. The method presented in the main paper is described in section 7, below. Another method using $M$ uncorrelated source portfolios is described in sections 9 and 10.
+
+\section*{7. Predicting the Principal Component Returns}
+
+In this section we present the investment interpretation of $\operatorname{trace}\left\langle\mathrm{K}^{\prime} \cdot \mathrm{K}\right\rangle$. It uses the fact that:
+$$
+\begin{equation*}
+\operatorname{trace}\left\langle\mathbf{K}^{\prime} \cdot \mathbf{K}\right\rangle=\sum_{m=1, M} \sum_{n=1, N} \kappa_{n, m}^{2}=\operatorname{trace}\left\langle\mathbf{K} \cdot \mathbf{K}^{\prime}\right\rangle=\sum_{n=1, N} \sum_{m=1, M} \kappa_{n, m}^{2} . \tag{C22}
+\end{equation*}
+$$
+The generalized information ratio becomes:
+$$
+\begin{equation*}
+G I R=\sqrt{g} \cdot \sqrt{\sum_{n=1, N}\left\{\sum_{m=1, M} \kappa_{n, m}^{2}\right\}} . \tag{C23}
+\end{equation*}
+$$
+
+The remainder of this section shows that we can interpret $\sqrt{\sum_{m=1, M} \kappa_{n, m}^{2}}$ as an effective skill level, in the spirit of Appendix A, when we use all of the $M$ sources to predict the return on principal component portfolion $n$.
+
+The unexpected return on principal components portfolio $n$ in any period is $\psi_{n} \cdot \tilde{v}_{n}$ where $\tilde{v}_{n}$ has expected value zero and variance equal to $\Delta t$. The annualized prediction of this return, using Equations (C2) and (C5) is:
+$$
+\begin{equation*}
+a p c_{n}(\tilde{\mathbf{s}}) \equiv \mathbf{f}_{n}^{\prime} \cdot \mathbf{a}(\tilde{\mathbf{s}})=\sqrt{g} \cdot \psi_{n} \cdot \sum_{m=1, M} \kappa_{n, m} \cdot \tilde{s}_{m} \tag{C24}
+\end{equation*}
+$$
+where $\mathbf{f}_{n}$ is the $n$th column of the principal component matrix F. The correlation between the return $\psi_{n} \cdot \tilde{v}_{n}$ and prediction $a p c_{n}(\tilde{\mathbf{s}})$ depends on the variance of each term along with their covariance. These are easily, if a bit tediously, obtained. It helps that the expected value of $\tilde{v}_{n}$ and of $\tilde{s}_{m}$ is zero. The variance of the principal component return is $\psi_{n}^{2} \cdot \Delta t$. The other terms require an effort. First, the variance of the prediction is:
+$$
+\begin{equation*}
+\mathbb{E}\left\langle a p c_{n}^{2}(\tilde{\mathbf{s}})\right\rangle=g \cdot \psi_{n}^{2} \cdot \mathbb{E}\left\langle\left\{\sum_{m=1, M} \kappa_{n, m} \cdot \tilde{s}_{m}\right\}^{2}\right\rangle=g \cdot \psi_{n}^{2} \cdot \sum_{m=1, M} \kappa_{n, m}^{2} . \tag{C25}
+\end{equation*}
+$$
+Next, the covariance of the return and prediction is:
+$$
+\begin{equation*}
+\mathbb{E}\left\langle\left\{\psi_{n} \cdot \tilde{v}_{n}\right\} \cdot a p c_{n}(\tilde{\mathbf{s}})\right\rangle=\sqrt{g} \cdot \psi_{n}^{2} \cdot \sum_{m=1, M} \kappa_{n, m} \cdot \mathbb{E}\left\langle\tilde{v}_{n} \cdot \tilde{s}_{m}\right\rangle . \tag{C26}
+\end{equation*}
+$$
+Since $\mathbb{E}\left\langle\tilde{v}_{n} \cdot \tilde{s}_{m}\right\rangle=\sqrt{g} \cdot \kappa_{n, m} \cdot \Delta t$ we have:
+$$
+\begin{equation*}
+\mathbb{E}\left\langle\left\{\psi_{n} \cdot \tilde{v}_{n}\right\} \cdot a p c_{n}(\tilde{\mathbf{s}})\right\rangle=g \cdot \psi_{n}^{2} \cdot \Delta t \cdot\left\{\sum_{m=1, M} \kappa_{n, m}^{2}\right\} . \tag{C27}
+\end{equation*}
+$$
+
+The correlation between the principal component's return, $\psi_{n} \cdot \tilde{v}_{n}$, and the forecast of return, $a p c_{n}(\tilde{\mathbf{s}})$, is defined as:
+$$
+\begin{equation*}
+\mathbb{C O R R}\left\langle\psi_{n} \cdot \tilde{v}_{n}, a p c_{n}(\tilde{\mathbf{s}})\right\rangle \equiv \frac{\mathbb{E}\left\langle\left\{\psi_{n} \cdot \tilde{v}_{n}\right\} \cdot a p c_{n}(\tilde{\mathbf{s}})\right\rangle}{\sqrt{\mathbb{E}\left\langle\left\{\psi_{n} \cdot \tilde{v}_{n}\right\}^{2}\right\rangle} \cdot \sqrt{\mathbb{E}\left\langle a p c_{n}^{2}(\tilde{\mathbf{s}})\right\rangle}} . \tag{C28}
+\end{equation*}
+$$
+When we substitute Equations (C25) and (C27) into Equation (C28) we obtain:
+$$
+\begin{equation*}
+\operatorname{CORR}\left\langle\psi_{n} \cdot \tilde{v}_{n}, a p c_{n}(\tilde{\mathbf{s}})\right\rangle \equiv \frac{g \cdot \psi_{n}^{2} \cdot \Delta t \cdot\left\{\sum_{m=1, M} \kappa_{n, m}^{2}\right\}}{\left[\psi_{n} \cdot \sqrt{\Delta t}\right] \cdot\left\{\sqrt{g} \cdot \psi_{n} \cdot \sqrt{\sum_{m=1, M} \kappa_{n, m}^{2}}\right\}} . \tag{C29}
+\end{equation*}
+$$
+The expression (C29) simplifies to:
+$$
+\begin{equation*}
+\mathbb{C O R} \mathbb{R}\left\langle\psi_{n} \cdot \tilde{v}_{n}, a p c_{n}(\tilde{\mathbf{s}})\right\rangle \equiv \sqrt{g} \cdot \sqrt{\sum_{m=1, M} \kappa_{n, m}^{2}} \cdot \sqrt{\Delta t} . \tag{C30}
+\end{equation*}
+$$
+
+Let us define:
+$$
+\begin{equation*}
+\kappa_{n}^{2} \equiv \sum_{m=1, M} \kappa_{n, m}^{2} \text { and } \kappa^{2} \equiv \frac{1}{N} \cdot \sum_{n=1, N} \kappa_{n}^{2} . \tag{C31}
+\end{equation*}
+$$
+From Equation (C31), we have $\kappa_{n}$ as the effective skill in predicting the $n$th principal component and $\kappa$ as an average effective skill level over all
+principal components. With this convention the correlation for the $n$th principal component forecast with its return becomes:
+$$
+\begin{equation*}
+\mathbb{C O R} \mathbb{R}\left\langle\psi_{n} \cdot \tilde{v}_{n}, a p c_{n}(\tilde{\mathbf{s}})\right\rangle \equiv \sqrt{g} \cdot \kappa_{n} \cdot \sqrt{\Delta t} . \tag{C32}
+\end{equation*}
+$$
+In addition, the entire reward-to-risk ratio becomes:
+$$
+\begin{equation*}
+G I R=\sqrt{\mathbb{E}\left\langle\mathbf{a}^{\prime}(\tilde{s}) \cdot \mathbf{V}^{-1} \cdot \mathbf{a}(\tilde{s})\right\rangle}=\sqrt{\frac{\sum_{n=1, N} \mathbb{C O} \mathbb{R}^{2}\left\langle\psi_{n} \cdot \tilde{v}_{n}, a p c_{n}(\tilde{\mathbf{s}})\right\rangle}{\Delta t}}=\kappa \cdot \sqrt{g \cdot N} . \tag{C33}
+\end{equation*}
+$$
+
+\section*{8. Separation of Benchmark and Residual}
+
+Suppose there is a reference portfolio $W$ with holdings $\mathbf{w}$, unconditional expected return $\bar{r}_{W}=\overline{\mathbf{r}}^{\prime} \cdot \mathbf{w}$ and variance $\sigma_{W}^{2}=\mathbf{w}^{\prime} \cdot \mathbf{V} \cdot \mathbf{w}$. In order to divide forecasts into benchmark and residual components, we define:
+$$
+\begin{array}{ll}
+\text { (i.) } & \mathrm{d}^{\prime} \equiv \frac{\mathbf{w}^{\prime} \cdot \mathbf{F} \cdot \Psi}{\sigma_{W}}, \\
+\text { (ii.) } & \mathrm{L} \equiv\left\{\mathrm{I}-\mathrm{d} \cdot \mathrm{~d}^{\prime}\right\} \text { and }  \tag{C34}\\
+\text { (iii.) } & \beta \equiv \frac{\mathbf{V} \cdot \mathbf{w}}{\sigma_{W}^{2}} .
+\end{array}
+$$
+It follows directly that:
+$$
+\begin{array}{ll}
+\text { (i.) } & \mathrm{d}^{\prime} \cdot \mathrm{d}=1, \\
+\text { (ii.) } & \mathrm{L}=\mathrm{L}^{\prime}, \quad \mathrm{L} \cdot \mathrm{~L}=\mathrm{L} \text {, } \\
+\text { (iii.) } & \mathrm{d}^{\prime} \cdot \mathrm{L}=0,  \tag{C35}\\
+\text { (iv.) } & \tilde{r}_{W}-\bar{r}_{W} \cdot \Delta t=\sigma_{W} \cdot \mathrm{~d}^{\prime} \cdot \tilde{v} \text { and } \\
+\text { (v.) } & \beta=\frac{\mathrm{F} \cdot \Psi \cdot \mathrm{~d}}{\sigma_{W}} .
+\end{array}
+$$
+We can write the conditional forecast as:
+$$
+\begin{equation*}
+\mathbf{a}(\tilde{\mathbf{s}})=\sqrt{g} \cdot \mathbf{F} \cdot \boldsymbol{\Psi} \cdot \mathbf{K} \cdot \tilde{\mathbf{s}}=\sqrt{g} \cdot \mathbf{F} \cdot \boldsymbol{\Psi} \cdot\left\{\mathbf{d} \cdot \mathbf{d}^{\prime}+\mathbf{L}\right\} \cdot \mathbf{K} \cdot \tilde{\mathbf{s}} \tag{C36}
+\end{equation*}
+$$
+This splits nicely using item (v.) of Equations (C35):
+$$
+\begin{align*}
+& \mathbf{a}(\tilde{\mathbf{s}})=a_{W}(\tilde{\mathbf{s}}) \cdot \beta+\alpha(\tilde{\mathbf{s}}), \text { where } \\
+& a_{W}(\tilde{\mathbf{s}}) \equiv \sigma_{W} \cdot \sqrt{g} \cdot\left\{\mathbf{d}^{\prime} \cdot \mathbf{K} \cdot \tilde{\mathbf{s}}\right\}  \tag{C37}\\
+& \alpha(\tilde{\mathbf{s}}) \equiv \sqrt{g} \cdot \mathbf{F} \cdot \Psi \cdot \mathbf{L} \cdot \mathbf{K} \cdot \tilde{\mathbf{s}}
+\end{align*}
+$$
+Note that $\mathbf{w}^{\prime} \cdot \boldsymbol{\alpha}(\tilde{\mathbf{s}})=0, \boldsymbol{\beta}^{\prime} \cdot \mathbf{V}^{-1} \cdot \boldsymbol{\alpha}(\tilde{\mathbf{s}})=0$ and $\boldsymbol{\beta}^{\prime} \cdot \mathbf{V}^{-1} \cdot \boldsymbol{\beta}^{\prime}=1 / \sigma_{W}^{2}$, so:
+$$
+\begin{equation*}
+\mathbf{a}^{\prime}(\tilde{\mathbf{s}}) \cdot \mathbf{V}^{-1} \cdot \mathbf{a}(\tilde{\mathbf{s}})=\frac{a_{W}^{2}(\tilde{\mathbf{s}})}{\sigma_{W}^{2}}+\alpha^{\prime}(\tilde{\mathbf{s}}) \cdot \mathbf{V}^{-1} \cdot \boldsymbol{\alpha}(\tilde{\mathbf{s}}) \tag{C38}
+\end{equation*}
+$$
+
+If we take expectations of Equation (C38), we have:
+$$
+\begin{align*}
+& G I R^{2}=\mathbb{E}\left\langle\frac{a_{W}^{2}(\tilde{\mathbf{s}})}{\sigma_{W}^{2}}\right\rangle+I R^{2}, \text { where }  \tag{C39}\\
+& I R \equiv \sqrt{\mathbb{E}\left\langle\alpha^{\prime}(\tilde{\mathbf{s}}) \cdot \mathbf{V}^{-1} \cdot \alpha(\tilde{\mathbf{s}})\right\rangle}
+\end{align*}
+$$
+However:
+$$
+\begin{equation*}
+\mathbb{E}\left\langle\frac{a_{W}^{2}(\tilde{\mathbf{s}})}{\sigma_{W}^{2}}\right\rangle=g \cdot \mathbb{E}\left\langle\left\{\mathbf{d}^{\prime} \cdot \mathbf{K} \cdot \tilde{\mathbf{s}}\right\}^{2}\right\rangle=g \cdot \mathbf{d}^{\prime} \cdot \mathbf{K} \cdot \mathbf{K}^{\prime} \cdot \mathbf{d} . \tag{C40}
+\end{equation*}
+$$
+
+In the spirit of the analysis in section 7, let us define:
+$$
+\begin{equation*}
+\kappa_{W} \equiv \sqrt{\mathbf{d}^{\prime} \cdot \mathbf{K} \cdot \mathbf{K}^{\prime} \cdot \mathbf{d}} . \tag{C41}
+\end{equation*}
+$$
+Therefore:
+$$
+\begin{equation*}
+\mathbb{E}\left\langle\frac{a_{W}^{2}(\tilde{\mathbf{s}})}{\sigma_{W}^{2}}\right\rangle=g \cdot \kappa_{W}^{2} . \tag{C42}
+\end{equation*}
+$$
+
+The variance of the reference portfolio's return over the next period, and the variance of the forecast, are:
+$$
+\begin{array}{ll}
+\text { (i.) } & \mathbb{E}\left\langle\left\{\sigma_{W} \cdot \mathbf{d}^{\prime} \cdot \tilde{v}\right\}^{2}\right\rangle=\sigma_{W}^{2} \cdot \Delta t, \text { and } \\
+\text { (ii.) } & \mathbb{E}\left\langle a_{W}^{2}(\tilde{\mathbf{s}})\right\rangle=\sigma_{W}^{2} \cdot g \cdot \kappa_{W}^{2} . \tag{C43}
+\end{array}
+$$
+If we recall that $\mathbb{E}\left\langle\tilde{v} \cdot \tilde{\mathbf{s}}^{\prime}\right\rangle=\sqrt{g} \cdot \mathbf{K} \cdot \Delta t$, then we can write the covariance between forecast and return as:
+$$
+\begin{align*}
+& \mathbb{E}\left\langle\left\{\sigma_{W} \cdot \mathbf{d}^{\prime} \cdot \tilde{v}\right\} \cdot a_{W}(\tilde{\mathbf{s}})\right\rangle=\sigma_{W} \cdot \mathbf{d}^{\prime} \cdot \mathbb{E}\left\langle\tilde{v} \cdot \tilde{\mathbf{s}}^{\prime}\right\rangle \cdot \mathbf{K}^{\prime} \cdot \mathbf{d} \cdot \sqrt{g} \cdot \sigma_{W} \\
+& \mathbb{E}\left\langle\left\{\sigma_{W} \cdot \mathbf{d}^{\prime} \cdot \tilde{v}\right\} \cdot a_{W}(\tilde{\mathbf{s}})\right\rangle=\sigma_{W}^{2} \cdot g \cdot\left\{\mathbf{d}^{\prime} \cdot \mathbf{K} \cdot \mathbf{K}^{\prime} \cdot \mathbf{d}\right\} \cdot \Delta t=\sigma_{W}^{2} \cdot g \cdot \kappa_{W}^{2} \cdot \Delta t . \tag{C44}
+\end{align*}
+$$
+Therefore, using Equations (C43) and (C44), the correlation of forecast and return for the reference portfolio is:
+$$
+\begin{equation*}
+\operatorname{CORR}\left\langle\sigma_{W} \cdot \mathbf{d}^{\prime} \cdot \tilde{v}, a_{W}(\tilde{\mathbf{s}})\right\rangle \equiv \frac{\sigma_{W}^{2} \cdot g \cdot \kappa_{W}^{2} \cdot \Delta t}{\left\{\sigma_{W} \cdot \sqrt{\Delta t}\right\} \cdot\left\{\sigma_{W} \cdot \sqrt{g} \cdot \kappa_{W}\right\}}=\sqrt{g} \cdot \kappa_{W} \cdot \sqrt{\Delta t} . \tag{C45}
+\end{equation*}
+$$
+Thus, the information ratio is given by:
+$$
+\begin{equation*}
+I R=\kappa \cdot \sqrt{g \cdot N} \cdot \sqrt{1-\frac{\kappa_{W}^{2}}{\kappa^{2} \cdot N}} . \tag{C46}
+\end{equation*}
+$$
+Note that $\kappa_{W}=\kappa$ implies that $I R=\kappa \cdot \sqrt{g \cdot(N-1)}$; we lose one degree of freedom.
+
+In passing, note that for any nonzero portfolio $P$ with positions $\mathbf{p} \neq 0$ and predicted risk $\sigma_{P}>0$ we can define an effective skill, $\kappa_{P} \geq 0$, in predicting the return on portfolio $P$ through:
+$$
+\begin{array}{ll}
+\text { (i.) } & \mathbf{y}_{P} \equiv \frac{\Psi \cdot \mathrm{~F}^{\prime} \cdot \mathrm{p}}{\sigma_{P}},  \tag{C47}\\
+\text { (ii.) } & \kappa_{P} \equiv \sqrt{\mathbf{y}_{P}^{\prime} \cdot \mathrm{K} \cdot \mathrm{~K}^{\prime} \cdot \mathbf{y}_{P}} .
+\end{array}
+$$
+
+\section*{9. Alternative View: Allocating Effective Skill to Prediction of Source Portfolios}
+
+In this section, we identify a portfolio with each of the $M$ sources of information and use the resulting analysis to interpret the reward-to-risk ratio in terms of our ability to predict return on these source portfolios.
+
+This analysis will involve another principal components representation. This time we are examining the $M$ by $M$ positive definite ${ }^{15}$ symmetric matrix K' . K. We write:
+$$
+\begin{equation*}
+\mathrm{K}^{\prime} \cdot \mathrm{K}=\mathrm{E} \cdot \mathrm{C}^{2} \cdot \mathrm{E}^{\prime}, \quad \mathrm{E} \cdot \mathrm{E}^{\prime}=\mathrm{I} \tag{C48}
+\end{equation*}
+$$
+where $\mathbf{C}^{2}$ is an $M$ by $M$ positive diagonal matrix with elements $c_{m}^{2}$ on the diagonal. Therefore:
+$$
+\begin{equation*}
+\operatorname{trace}\left\langle\mathbf{K}^{\prime} \cdot \mathbf{K}\right\rangle=\operatorname{trace}\left\langle\mathbf{C}^{2}\right\rangle=\sum_{m=1, M} c_{m}^{2} . \tag{C49}
+\end{equation*}
+$$
+Let $c^{2}$ be the average of the $c_{m}^{2}$, i.e., $c^{2}=\{1 / M\} \cdot \sum_{m=1, M} c_{m}^{2}$. Then:
+$$
+\begin{equation*}
+G I R=\sqrt{\mathbb{E}\left\langle\mathbf{a}^{\prime}(\tilde{\mathbf{s}}) \cdot \mathbf{V}^{-1} \cdot \mathbf{a}(\tilde{\mathbf{s}})\right\rangle}=c \cdot \sqrt{g \cdot M} . \tag{C50}
+\end{equation*}
+$$
+
+\section*{10. Source Portfolios}
+
+We can interpret the $c_{m}$ (see Equation (C48)) as effective skill levels in the spirit of Appendix A, where the correlation over a period of length $\Delta t$ was $\kappa \cdot \sqrt{g} \cdot \sqrt{\Delta t}$. Consider $M$ portfolios, one for each independent source as columns in the $N$ by $M$ matrix P where:
+$$
+\begin{equation*}
+\mathbf{P} \equiv \sqrt{g} \cdot \mathbf{F} \cdot \mathbf{\Psi}^{-1} \cdot \mathbf{K} \cdot \mathbf{E} . \tag{C51}
+\end{equation*}
+$$
+We'll call these the source portfolios. The surprise return on the source portfolios is:
+$$
+\begin{equation*}
+\mathbf{P}^{\prime} \cdot \mathbf{F} \cdot \Psi \cdot \tilde{v}=\sqrt{g} \cdot \mathbf{E}^{\prime} \cdot \mathbf{K}^{\prime} \cdot \tilde{v} \tag{C52}
+\end{equation*}
+$$
+The variance of the return for the source portfolios using (C51) and (C48) is:
+$$
+\begin{equation*}
+\mathbf{P}^{\prime} \cdot \mathbf{V} \cdot \mathbf{P}=g \cdot \mathbf{C}^{2} . \tag{C53}
+\end{equation*}
+$$
+Since C is a diagonal matrix, the returns on the source portfolios are uncorrelated.
+
+The annualized conditional forecast for return on the source portfolios is:
+$$
+\begin{equation*}
+\mathbf{a}^{\prime}(\tilde{\mathbf{s}}) \cdot \mathbf{P}=g \cdot \tilde{\mathbf{s}}^{\prime} \cdot \mathbf{E} \cdot \mathbf{C}^{2} . \tag{C54}
+\end{equation*}
+$$
+
+\footnotetext{
+$15 . \mathrm{K}^{\prime} \cdot \mathrm{K}$ is positive semi-definite by construction. If it is not positive definite then one or more of the sources is redundant and could be eliminated.
+}
+
+Recall that the covariance between the return drivers $\tilde{\boldsymbol{v}}$ and the scores $\tilde{\mathbf{s}}$ is $\sqrt{g} \cdot \mathrm{~K} \cdot \Delta t$ from item (iii.) of Equation (C3). With this in hand, the covariance between the source portfolio's return, Equation (C52), and the source portfolio's forecast, Equation (C54), is obtained after grinding through a bit of algebra:
+$$
+\begin{align*}
+& \mathbb{C O V}\left\langle\mathbf{P}^{\prime} \cdot \mathbf{F} \cdot \Psi \cdot \tilde{\mathbf{v}}, \mathbf{P}^{\prime} \cdot \mathbf{a}(\tilde{\mathbf{s}})\right\rangle=\mathbb{E}\left\langle\mathbf{P}^{\prime} \cdot \mathbf{F} \cdot \Psi \cdot \tilde{\boldsymbol{v}} \cdot \mathbf{a}^{\prime}(\tilde{\mathbf{s}}) \cdot \mathbf{P}\right\rangle, \\
+& \mathbb{E}\left\langle\mathbf{P}^{\prime} \cdot \mathbf{F} \cdot \Psi \cdot \tilde{\boldsymbol{v}} \cdot \mathbf{a}^{\prime}(\tilde{\mathbf{s}}) \cdot \mathbf{P}\right\rangle=\sqrt{g} \cdot g \cdot \mathbf{E}^{\prime} \cdot \mathbf{K}^{\prime} \cdot \mathbb{E}\left\langle\tilde{\boldsymbol{v}} \cdot \mathbf{s}^{\prime}\right\rangle \cdot \mathbf{E} \cdot \mathbf{C}^{2}, \\
+& \sqrt{g} \cdot g \cdot \mathbf{E}^{\prime} \cdot \mathbf{K}^{\prime} \cdot \mathbb{E}\left\langle\tilde{\boldsymbol{v}} \cdot \mathbf{s}^{\prime}\right\rangle \cdot \mathbf{E} \cdot \mathbf{C}^{2}=\sqrt{g} \cdot g \cdot \mathbf{E}^{\prime} \cdot \mathbf{K}^{\prime} \cdot\{\sqrt{g} \cdot \mathbf{K} \cdot \Delta t\} \cdot \mathbf{E} \cdot \mathbf{C}^{2}  \tag{C55}\\
+& \sqrt{g} \cdot g \cdot \mathbf{E}^{\prime} \cdot \mathbf{K}^{\prime} \cdot\{\sqrt{g} \cdot \mathbf{K} \cdot \Delta t\} \cdot \mathbf{E} \cdot \mathbf{C}^{2}=g^{2} \cdot\left\{\mathbf{E} \cdot \mathbf{K}^{\prime} \cdot \mathbf{K} \cdot \mathbf{E}\right\} \cdot \mathbf{C}^{2} \cdot \Delta t \text { so } \\
+& \mathbb{C O V}\left\langle\mathbf{P}^{\prime} \cdot \mathbf{F} \cdot \Psi \cdot \tilde{\mathbf{v}}, \mathbf{P}^{\prime} \cdot \mathbf{a}(\tilde{\mathbf{s}})\right\rangle=g^{2} \cdot \mathbf{C}^{4} \cdot \Delta t .
+\end{align*}
+$$
+The variance of the forecast on the source portfolios (see Equation (C54)) is:
+$$
+\begin{equation*}
+\mathbb{V} \mathbb{A} \mathbb{R}\left\langle\mathbf{a}^{\prime}(\tilde{\mathbf{s}}) \cdot \mathbf{P}\right\rangle=g^{2} \cdot \mathbf{C}^{2} \cdot \mathbf{E}^{\prime} \cdot \mathbb{E}\left\langle\tilde{\mathbf{s}} \cdot \tilde{\mathbf{s}}^{\prime}\right\rangle \cdot \mathbf{E} \cdot \mathbf{C}^{2}=g^{2} \cdot \mathbf{C}^{4} . \tag{C56}
+\end{equation*}
+$$
+
+As noted above, the variance of the returns, Equation (C53), is diagonal. In addition, the variance of the forecasts, Equation (C56), is diagonal, and the covariance between the forecasts and the returns, Equation (C55), is also diagonal. Thus, we can examine each source portfolio, or column of P, separately. Let $\mathbf{p}_{m}$ be the $m$ th column of $\mathbf{P}$. We have:
+$$
+\begin{equation*}
+\operatorname{CORR}\left\langle\mathbf{p}_{m}^{\prime} \cdot \mathbf{F} \cdot \Psi \cdot \tilde{\mathbf{v}}, \mathbf{a}^{\prime}(\tilde{\mathbf{s}}) \cdot \mathbf{p}_{m}\right\rangle=\frac{g^{2} \cdot c_{m}^{4} \cdot \Delta t}{\sqrt{g \cdot c_{m}^{2} \cdot \Delta t} \cdot \sqrt{g^{2} \cdot c_{m}^{4}}}=\sqrt{g} \cdot c_{m} \cdot \sqrt{\Delta t} . \tag{C57}
+\end{equation*}
+$$
+Therefore:
+$$
+\begin{equation*}
+G I R=\sqrt{\sum_{m=1, M} \frac{\mathbb{C O R} \mathbb{R}^{2}\left\langle\mathbf{p}_{m}^{\prime} \cdot \mathbf{F} \cdot \Psi \cdot \tilde{\mathbf{v}}, \mathbf{a}^{\prime}(\tilde{\mathbf{s}}) \cdot \mathbf{p}_{m}\right\rangle}{\Delta t}}=c \cdot \sqrt{g \cdot M} . \tag{C58}
+\end{equation*}
+$$
+
+\section*{11. The Realized IC}
+
+In Appendix B, we developed an expression for the realized information coefficient in general and a specific result using the model presented in Appendices A, B, and C. The result is:
+$$
+\begin{equation*}
+I C\{\tilde{\mathbf{s}}, \tilde{\mathbf{v}}\}=\frac{\tilde{v}^{\prime} \cdot \mathbf{K} \cdot \tilde{\mathbf{s}}}{\sqrt{\tilde{v}^{\prime} \cdot \tilde{\mathbf{v}}} \cdot \sqrt{\tilde{\mathbf{s}}^{\prime} \cdot\left\{\mathbf{K}^{\prime} \cdot \mathbf{K}\right\} \cdot \tilde{\mathbf{s}}}} . \tag{C59}
+\end{equation*}
+$$
+
+We can get a rough idea of this value using the following sometimes crude approximations. We are relying on the definition of $\kappa$, Equation (C31), to represent trace $\left\langle\mathrm{K}^{\prime} \cdot \mathrm{K}\right\rangle=\kappa^{2} \cdot N$.
+$$
+\begin{equation*}
+\mathbb{E}\left\langle v^{\prime} \cdot v\right\rangle=N \cdot \Delta t \Rightarrow \sqrt{v^{\prime} \cdot v} \approx \sqrt{N \cdot \Delta t} \text { and } \tag{C60}
+\end{equation*}
+$$
+$$
+\begin{align*}
+& \tilde{v}^{\prime} \cdot \mathbf{K} \cdot \tilde{\mathbf{s}} \approx \mathbb{E}\left\langle\tilde{v}^{\prime} \cdot \mathbf{K} \cdot \tilde{\mathbf{s}}\right\rangle=\mathbb{E}\left\langle\operatorname{trace}\left\langle\tilde{\mathbf{s}}^{\prime} \cdot \mathbf{K}^{\prime} \cdot \tilde{v}\right\rangle\right\rangle=\mathbb{E}\left\langle\operatorname{trace}\left\langle\mathbf{K}^{\prime} \cdot \tilde{\mathbf{v}} \cdot \tilde{\mathbf{s}}^{\prime}\right\rangle\right\rangle= \\
+& \operatorname{trace}\left\langle\mathbf{K}^{\prime} \cdot \mathbb{E}\left\langle\tilde{\mathbf{v}} \cdot \tilde{\mathbf{s}}^{\prime}\right\rangle\right\rangle=\sqrt{g} \cdot \operatorname{trace}\left\langle\mathbf{K}^{\prime} \cdot \mathbf{K}\right\rangle \cdot \Delta t=\sqrt{g} \cdot \kappa^{2} \cdot N \cdot \Delta t . \tag{C61}
+\end{align*}
+$$
+
+Finally, from Equation (C20) we have:
+$$
+\begin{align*}
+& \mathbb{E}\left\langle\tilde{\mathbf{s}}^{\prime} \cdot \mathbf{K}^{\prime} \cdot \mathbf{K} \cdot \tilde{\mathbf{s}}\right\rangle=\operatorname{trace}\left\langle\mathbf{K}^{\prime} \cdot \mathbf{K}\right\rangle=\kappa^{2} \cdot N  \tag{C62}\\
+& \Rightarrow \sqrt{\tilde{\mathbf{s}}^{\prime} \cdot \mathbf{K}^{\prime} \cdot \mathbf{K} \cdot \tilde{\mathbf{s}}} \approx \kappa \cdot \sqrt{N} .
+\end{align*}
+$$
+When we substitute Equations (C60), (C61), and (C62) into Equation (C59), we have:
+$$
+\begin{equation*}
+\operatorname{IC}\{\tilde{\mathbf{s}}, \tilde{v}\} \approx \frac{\sqrt{g} \cdot \kappa^{2} \cdot N \cdot \Delta t}{\sqrt{N \cdot \Delta t} \cdot \kappa \cdot \sqrt{N}}=\kappa \cdot \sqrt{g} \cdot \sqrt{\Delta t} . \tag{C63}
+\end{equation*}
+$$
